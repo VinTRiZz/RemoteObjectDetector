@@ -30,7 +30,7 @@ public:
         }
 
         static_assert(std::is_base_of_v<ServiceBase, ServiceT>, "ServiceT must inherit ServiceBase");
-        void* alignedPtr = std::align(alignof(ServiceT), sizeof(ServiceT), m_pCurrent, m_freeSpace);
+        auto alignedPtr = std::align(alignof(ServiceT), sizeof(ServiceT), m_pCurrent, m_freeSpace);
         if (!alignedPtr) { throw std::bad_alloc(); }
 
         auto&& obj = new (alignedPtr) ServiceT(std::forward<Args>(args)...);
@@ -45,6 +45,7 @@ public:
 
     ~ServiceArena() {
         for (auto&& pService : m_services) {
+            if (!pService) { break; } // No anything allocated else
             std::destroy_at(pService);
         }
     }
@@ -63,7 +64,7 @@ private:
     void* m_pCurrent = m_buffer.data();
     std::size_t m_freeSpace = ArenaCapacity;
     std::size_t m_currentItemNo {};
-    std::array<ServiceBase*, ServiceAmount> m_services;
+    std::array<ServiceBase*, ServiceAmount> m_services {};
 };
 
 /**
