@@ -1,4 +1,3 @@
 add_subdirectory(ManagePanel)
 add_subdirectory(DetectorEndpoint)
-add_subdirectory(ComputingServer)
-add_subdirectory(DetectorControlServer)
+add_subdirectory(ControlService)

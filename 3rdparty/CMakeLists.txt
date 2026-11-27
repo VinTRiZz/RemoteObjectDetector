@@ -1,5 +1,3 @@
-set_directory_properties(PROPERTIES CLEAN_NO_CUSTOM TRUE)
-
 add_subdirectory(bitsery)
 add_library(bitsery_headers INTERFACE)
 target_include_directories(bitsery_headers INTERFACE ${CMAKE_CURRENT_SOURCE_DIR}/bitsery/include)
@@ -11,11 +9,6 @@ if (ROD_BUILD_SERVER OR ROD_BUILD_DETECTOR)
     set( BUILD_SHARED_LIBS ON CACHE BOOL "Extra 3rdparty function" FORCE )
     add_subdirectory(oneTBB)
     message(STATUS "3rdparty: OneTBB added")
-
-    set( BUILD_EXAMPLES OFF CACHE BOOL "Extra 3rdparty function" FORCE)
-    add_subdirectory(websocketpp)
-    message(STATUS "3rdparty: websocketpp added")
-
 endif()
 
 

@@ -2,7 +2,7 @@
 cmake_minimum_required(VERSION 3.7)
 
 # C++ configuration
-set(CMAKE_CXX_STANDARD 17)
+set(CMAKE_CXX_STANDARD 20)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 
 project(
@@ -33,16 +33,6 @@ option (ROD_BUILD_SERVER OFF)
 
 set( ROD_DATA_ROOT "${CMAKE_CURRENT_SOURCE_DIR}/DATA" )
 
-# Conan 2.x dependency bootstrap (defined in Components-CMake).
-# It is a no-op when Conan / the conanfile is missing
-# or when an external tool (Qt Creator) already configured Conan.
-COMPONENTS_CCR_CONAN_SETUP(
-    CONANFILE "${CMAKE_CURRENT_SOURCE_DIR}/conanfile.txt"
-    BUILD     "missing"
-)
-
-# Boost: resolved through Conan when it is active, otherwise from the system
-COMPONENTS_CCR_CONAN_FIND_LIBRARY(boost_system)
-COMPONENTS_CCR_CONAN_FIND_LIBRARY(boost_thread)
-COMPONENTS_CCR_CONAN_FIND_LIBRARY(boost_program_options)
+find_package(boost_system REQUIRED)
+find_package(boost_program_options REQUIRED)
 COMPONENTS_CCR_DEFINE_PROJECT(${PROJECT_NAME} ${PROJECT_VERSION} 3rdparty Libraries Apps)
