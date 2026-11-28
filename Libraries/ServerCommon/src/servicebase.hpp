@@ -26,11 +26,24 @@ ServicePtr createService(Args&&... args) {
 
 /**
  * @brief The ServiceBase class Base for internal services inside server
+ * @note    Expected lifecycle (in ideal conditions):
+ *          Created             -> InitStage | Failure (deinited)
+ *          called init()       -> InitStage | WorkStage (in process)
+ *          completed init()    -> InitStage | Ok (completed init)
+ *          called start()      -> WorkStage
+ *          called stop()       -> begin stopping, no change in status
+ *          completed start()   -> InitStage | Ok (stopped gracefully)
+ *          called deinit()     -> DeinitStage | WorkStage (in process)
+ *          completed deinit()  -> InitStage | Failure (deinited)
+ *          After deinit() calling must be awailable to restart
  */
 class ServiceBase : private std::enable_shared_from_this<ServiceBase>
 {
 protected:
-    explicit ServiceBase(std::string&& serviceName);
+    template <typename NameT>
+    explicit ServiceBase(NameT&& serviceName)
+        : m_name { std::forward<NameT>(serviceName) }
+    { }
 
 public:
 
@@ -64,13 +77,15 @@ public:
     int getStatus() const & noexcept;
 
     // Service lifecycle. It's expected to set status on every stage
-    virtual void init() & { };
-    virtual void start() & { };
-    virtual void stop() & { };
-    virtual void deinit() & noexcept { };
+    virtual void init() & = 0;
+    virtual void start() & = 0;
+    virtual void stop() & = 0;
+    virtual void deinit() & noexcept = 0;
 
+    // Common status getters
     bool isRunning() const & noexcept;
     bool isBusy() const & noexcept;
+    bool isInited() const & noexcept;
 
 private:
     std::string     m_name {};

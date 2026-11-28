@@ -18,7 +18,7 @@ public:
 
     // Services lifecycle
     bool init();
-    bool start(); // One thread per service
+    bool start(); // One thread per service. Locks caller
     bool stop();
     bool deinit();
 
@@ -27,6 +27,10 @@ public:
     void        removeService(std::string_view serviceName) &;
     ServicePtr  getService(std::string_view serviceName) const &;
 
+    /**
+     * @brief imbueArena    Insert all services from arena
+     * @param arena         Source arena to work with
+     */
     template <std::size_t Capacity, std::size_t ServiceAmount>
     void imbueArena(ServiceArena<Capacity, ServiceAmount>& arena) {
         for (auto&& pService : arena.getServices()) {

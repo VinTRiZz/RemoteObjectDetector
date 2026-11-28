@@ -24,7 +24,7 @@ bool ServiceManager::init()
     COMPLOG_SYNC_INFO("ServiceManager: Init started");
     for (auto& [_, pService] : m_services) {
         pService->init();
-        if (ServiceBase::ServiceStatus::InitStage != pService->getStatus()) {
+        if (!pService->isInited()) {
             COMPLOG_SYNC_ERROR("ServiceManager: Init failed for service:", pService->getName());
             return false;
         }
@@ -69,7 +69,7 @@ bool ServiceManager::deinit()
     COMPLOG_SYNC_INFO("ServiceManager: Deinit started");
     for (auto& [_, pService] : m_services) {
         pService->deinit();
-        if (ServiceBase::ServiceStatus::DeinitStage != pService->getStatus()) {
+        if (pService->isInited()) {
             COMPLOG_SYNC_ERROR("ServiceManager: Deinit failed for service:", pService->getName());
             return false;
         }

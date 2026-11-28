@@ -2,12 +2,6 @@
 
 namespace ROD {
 
-ServiceBase::ServiceBase(std::string &&serviceName) :
-    m_name{std::move(serviceName)}
-{
-
-}
-
 std::string_view ServiceBase::getName() const & noexcept
 {
     return m_name;
@@ -21,6 +15,11 @@ bool ServiceBase::isRunning() const & noexcept
 bool ServiceBase::isBusy() const & noexcept
 {
     return ServiceStatus::ProcessingStage & getStatus();
+}
+
+bool ServiceBase::isInited() const& noexcept
+{
+    return (ServiceStatus::InitStage | ServiceStatus::Ok) == getStatus();
 }
 
 int ServiceBase::getStatus() const & noexcept
