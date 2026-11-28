@@ -4,10 +4,9 @@
 
 #include <ROD/ServerCommon/ServiceManager>
 #include <ROD/ServerCommon/ServiceArena>
+#include <ROD/ServerCommon/CommonServices/StatusService>
 
 #include <boost/program_options.hpp>
-
-#include "services/statusservice.hpp"
 
 namespace bpo = boost::program_options;
 
